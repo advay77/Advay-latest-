@@ -1,0 +1,32 @@
+import { Experience } from '@/components/experience';
+import { About, Bands, Clients, Contact, Focus, Footer, Hero, Journey, Nav, Preloader, Rails, Stack, Work } from '@/components/sections';
+
+export default function Home() {
+  return (
+    <Experience>
+      <a className="skip" href="#main">Skip to content</a>
+      <Preloader />
+      <svg className="grain" aria-hidden>
+        <filter id="grain-f">
+          <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves={3} stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#grain-f)" />
+      </svg>
+      <Rails />
+      <Nav />
+      <main id="main">
+        <Hero />
+        <Bands />
+        <About />
+        <Focus />
+        <Work />
+        <Clients />
+        <Journey />
+        <Stack />
+        <Contact />
+      </main>
+      <Footer />
+    </Experience>
+  );
+}

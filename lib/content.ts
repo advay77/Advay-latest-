@@ -1,0 +1,101 @@
+// Every piece of text on the site lives here, so updating the portfolio means
+// editing this one file. Anything in [square brackets] is a placeholder still
+// waiting for real information — search for "[" to find them all.
+
+export const profile = {
+  name: 'Advay Anand',
+  first: 'Advay',
+  last: 'Anand',
+  email: '[YOUR EMAIL]',
+  resume: '[YOUR RESUME LINK]',
+  roles: ['AI agents', 'full-stack apps', 'ML features', 'hackathon winners', 'things that ship'],
+  statement:
+    'Not just a developer — a system that evolves with every bug fixed. Hackathon winner, freelancer, community builder, and currently interning at Vanna Protocol.',
+  quote: "Code like there's no tomorrow. Debug like you built the Matrix.",
+};
+
+export const socials = [
+  { label: 'GitHub', short: 'github/advay77', href: 'https://github.com/advay77' },
+  { label: 'LinkedIn', short: 'linkedin', href: 'https://linkedin.com/in/advay-anand-a89024277' },
+  { label: 'X', short: 'x.com', href: 'https://x.com/AnandAdvay91289' },
+  { label: 'Instagram', short: 'instagram', href: 'https://instagram.com/advay_anand_7' },
+  { label: 'LeetCode', short: 'leetcode/Advay87', href: 'https://leetcode.com/u/Advay87/' },
+];
+
+export const stats = [
+  { label: 'Hackathons', value: 5, suffix: '+' },
+  { label: 'Internships', value: 4, suffix: '' },
+  { label: 'Freelance projects', value: 10, suffix: '+' },
+  { label: 'Community reach', value: 500, suffix: '+' },
+];
+
+export const focus = [
+  {
+    title: ['Full', 'stack'],
+    desc: 'Next.js and React front ends on Node, Express, MongoDB and Postgres — from first commit to a live deploy on Vercel or AWS.',
+  },
+  {
+    title: ['AI', 'integration'],
+    desc: 'Voice, agents and LLM pipelines wired into real products — Whisper, ElevenLabs, OpenRouter and multi-agent orchestration.',
+  },
+  {
+    title: ['ML', 'models'],
+    desc: 'Models that do a job inside an app, like the personality analysis behind Neura-Twin.',
+  },
+];
+
+export type Project = { name: string; ini: string; tag: string; desc: string; stack: string; url: string };
+
+export const projects: Project[] = [
+  { name: 'InterviewX', ini: 'IX', tag: 'AI · Recruiting', desc: 'Recruiting AI that interviews in place of HR.', stack: 'Next.js · Express · Supabase · Whisper', url: 'https://interviewx-sooty.vercel.app/' },
+  { name: 'Orion v2', ini: 'OR', tag: 'AI · Agents', desc: 'Multi-agent orchestration console.', stack: 'Agent orchestrator · OpenRouter · Monaco', url: 'https://orion-v2-liart.vercel.app/' },
+  { name: 'Neura-Twin', ini: 'NT', tag: 'AI · Voice', desc: 'Personal AI with personality analysis.', stack: 'Next.js · Node · MongoDB · ElevenLabs', url: 'https://neura-twin-2-0.vercel.app/' },
+  { name: 'Locofy', ini: 'LO', tag: 'Real-time · Transit', desc: 'Real-time GPS tracking + face ticketing.', stack: 'Next.js · Express · MongoDB', url: 'https://train-guard.vercel.app/' },
+  { name: 'Bio-Pay', ini: 'BP', tag: 'IoT · Fintech', desc: 'Biometric-based UPI alternative.', stack: 'IoT · Next.js · Node', url: 'https://bio-pay-connect.vercel.app/' },
+  { name: 'Cursed-Code', ini: 'CC', tag: 'Platform · Events', desc: 'CTF & hackathon hosting platform.', stack: 'React · Game APIs', url: 'https://capture-the-flag-kappa.vercel.app/' },
+];
+
+export type Client = { ini: string; industry: string; name: string; brief: string; tags: string[]; result: string; url: string };
+
+export const clients: Client[] = [
+  { ini: 'EG', industry: 'Education', name: 'Edunex Global', brief: 'Website and enquiry flow for an international education consultancy.', tags: ['React', 'Node', 'Gmail services'], result: '[result]', url: 'https://www.edunexglobal.com/' },
+  { ini: '[ ]', industry: '[Industry]', name: '[Client name]', brief: '[One line: what you built for them]', tags: ['[Stack]', '[Stack]'], result: '[result]', url: '#clients' },
+  { ini: '[ ]', industry: '[Industry]', name: '[Client name]', brief: '[One line: what you built for them]', tags: ['[Stack]', '[Stack]'], result: '[result]', url: '#clients' },
+  { ini: '[ ]', industry: '[Industry]', name: '[Client name]', brief: '[One line: what you built for them]', tags: ['[Stack]', '[Stack]'], result: '[result]', url: '#clients' },
+];
+
+export const clientStats = { delivered: '10+', industries: '[N]' };
+
+export const testimonials = [
+  { ini: 'EG', quote: '[Quote from Edunex Global — what it was like working with Advay, 1–2 lines]', name: '[Client name]', role: '[Role], Edunex Global' },
+  { ini: '[ ]', quote: '[Client quote — the problem you solved and how it felt to work together]', name: '[Client name]', role: '[Role, Company]' },
+  { ini: '[ ]', quote: '[Client quote — speed, communication, or the result you delivered]', name: '[Client name]', role: '[Role, Company]' },
+];
+
+export const internships = [
+  { company: 'Vanna Protocol', role: '[role]', when: 'Now', current: true },
+  { company: 'Growbinar', role: '[role]', when: '[year]', current: false },
+  { company: 'Crensa', role: '[role]', when: '[year]', current: false },
+  { company: 'Vision-Mentix', role: '[role]', when: '[year]', current: false },
+];
+
+export const community = [
+  { name: 'TechMasters', note: '500+ devs' },
+  { name: 'GSA', note: 'Mentor & Tech Lead' },
+  { name: '10+', note: 'freelance projects' },
+];
+
+export const hackathons = {
+  winner: { event: 'Techsprint GDG', rank: '#1', label: 'Winner' },
+  others: [
+    { event: 'Sharda', top: '7' },
+    { event: 'Yukti 1.0', top: '10' },
+    { event: 'Hackemon', top: '20' },
+  ],
+  organised: '5X Hackathon',
+};
+
+export type Tool = { name: string; icon?: string; stroke?: string };
+
+export const marqueeA = ['React', 'Next.js', 'Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'Supabase', 'Firebase', 'AWS', 'Vercel'];
+export const marqueeB = ['Full Stack', 'AI Agents', 'ML Models', 'Hackathons', 'Freelance', 'Open Source'];
