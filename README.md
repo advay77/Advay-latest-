@@ -30,18 +30,17 @@ Tech logos are in `lib/icons.ts` (paths from [Simple Icons](https://simpleicons.
 
 ## Deploy on Vercel
 
-1. Import this repo in Vercel (framework preset: Next.js — no build settings needed).
-2. **Storage → Marketplace → Upstash for Redis** → create a free database and connect it
-   to this project. That adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` automatically.
-3. Add an environment variable **`HUNT_SECRET`** — any random string of 32+ characters:
-   ```bash
-   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-   ```
-4. Redeploy.
+Import the repo in Vercel, then in the project open **Storage** and click
+**Connect** on any Postgres database (Neon or Supabase). That's it — the
+leaderboard tables are created automatically on the first game.
 
-Without `HUNT_SECRET` in production the game still plays, but the leaderboard
-refuses to save runs. Without Redis, scores only live in memory on one server
-instance and disappear on redeploy.
+Optional:
+- `HUNT_SECRET` (32+ random characters) to sign game tokens. If it is not set,
+  the key is derived from the database credentials, which are already secret.
+- Upstash Redis works too (`KV_REST_API_URL` / `KV_REST_API_TOKEN`) if no
+  Postgres is connected.
+
+With no database at all the game still plays, but scores are not saved.
 
 ## How the leaderboard stays honest
 
@@ -58,8 +57,8 @@ Anyone can play, so the browser is never trusted with the time:
   obvious-abuse word list are rejected, and React escapes everything on render.
 - Only the best 100 runs are stored; the board shows the top 10.
 
-To remove an entry, open the Upstash console and run
-`ZRANGE hunt:leaderboard 0 -1` to find it, then `ZREM hunt:leaderboard "<member>"`.
+To remove an entry, open your database's SQL editor and run
+`delete from hunt_scores where name = '<name>';`
 
 ## Structure
 
@@ -82,7 +81,7 @@ lib/
   icons.ts              tech logos
   achievements.ts       achievement list
   hunt.ts               token signing, name rules (server only)
-  store.ts              Upstash Redis / in-memory store (server only)
+  store.ts              Postgres / Upstash Redis / in-memory store (server only)
 ```
 
 ## Accessibility and motion

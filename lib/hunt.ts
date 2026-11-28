@@ -1,5 +1,6 @@
 import 'server-only';
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { storeSecretSeed } from './store';
 
 // Bug Hunt anti-cheat. The browser never tells the server how long a run took.
 // Instead the server hands out a signed "start" token at the first squash and
@@ -12,9 +13,12 @@ export const TOKEN_TTL_SEC = MAX_MS / 1000 + 60;
 
 const DEV_SECRET = 'dev-only-secret-change-me-dev-only-secret';
 
+// HUNT_SECRET wins if set. Otherwise the key is derived from the database
+// credentials, which are already secret, so connecting a database is enough.
 function secret(): string | null {
   const s = process.env.HUNT_SECRET;
   if (s && s.length >= 32) return s;
+  if (storeSecretSeed) return createHash('sha256').update('bug-hunt-token:' + storeSecretSeed).digest('hex');
   return process.env.NODE_ENV === 'production' ? null : DEV_SECRET;
 }
 
