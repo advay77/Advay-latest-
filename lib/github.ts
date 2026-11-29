@@ -9,7 +9,6 @@ export const GITHUB_USER = 'advay77';
 const REVALIDATE = 60 * 60 * 6;
 
 export type Day = { date: string; level: number };
-export type Repo = { name: string; description: string | null; language: string | null; stars: number; url: string; pushedAt: string };
 export type GitHubData = {
   profileUrl: string;
   publicRepos: number | null;
@@ -18,7 +17,6 @@ export type GitHubData = {
   contributions: number | null;
   days: Day[];
   languages: { name: string; share: number }[];
-  recent: Repo[];
 };
 
 function headers(): HeadersInit {
@@ -71,12 +69,8 @@ export function parseContributions(html: string): { total: number | null; days: 
 
 type ApiUser = { public_repos?: number; followers?: number; html_url?: string };
 type ApiRepo = {
-  name: string;
-  description: string | null;
   language: string | null;
   stargazers_count: number;
-  html_url: string;
-  pushed_at: string;
   fork: boolean;
   archived?: boolean;
 };
@@ -108,9 +102,5 @@ export async function getGitHub(): Promise<GitHubData | null> {
     contributions: cal.total,
     days: cal.days.slice(-371),
     languages,
-    recent: own
-      .filter((r) => r.name.toLowerCase() !== GITHUB_USER.toLowerCase())
-      .slice(0, 4)
-      .map((r) => ({ name: r.name, description: r.description, language: r.language, stars: r.stargazers_count, url: r.html_url, pushedAt: r.pushed_at })),
   };
 }

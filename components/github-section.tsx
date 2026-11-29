@@ -1,19 +1,11 @@
-// "Live from GitHub": contribution heatmap, headline numbers, languages and the
-// most recently pushed repos. Server component; data comes from lib/github.ts.
+// "Live from GitHub": contribution heatmap, headline numbers and languages.
+// Server component; data comes from lib/github.ts.
 
 import { getGitHub, GITHUB_USER, type Day } from '@/lib/github';
-import { ArrowUpRight, Star } from './icons';
+import { ArrowUpRight } from './icons';
 
 const LANG_COLOURS = ['var(--accent)', 'var(--text)', 'var(--muted)', 'var(--dim)', 'var(--line)'];
 
-function ago(iso: string) {
-  const d = (Date.now() - new Date(iso).getTime()) / 86400000;
-  if (d < 1) return 'today';
-  if (d < 2) return 'yesterday';
-  if (d < 30) return `${Math.floor(d)}d ago`;
-  if (d < 365) return `${Math.floor(d / 30)}mo ago`;
-  return `${Math.floor(d / 365)}y ago`;
-}
 
 function Heatmap({ days }: { days: Day[] }) {
   // Pad the front so each column is one Sunday-to-Saturday week, like github.com.
@@ -99,28 +91,6 @@ export async function GitHubSection() {
               </div>
             ) : null}
 
-            {gh.recent.length ? (
-              <div className="gh-card rv">
-                <span className="mono muted">Recently pushed</span>
-                <ul className="gh-repos">
-                  {gh.recent.map((r) => (
-                    <li key={r.name}>
-                      <a href={r.url} target="_blank" rel="noopener noreferrer" data-cursor="Repo ↗">
-                        <span style={{ minWidth: 0 }}>
-                          <strong>{r.name}</strong>
-                          {r.description ? <span className="muted gh-desc">{r.description}</span> : null}
-                        </span>
-                        <span className="mono muted gh-meta">
-                          {r.language ? <span>{r.language}</span> : null}
-                          {r.stars ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Star size={12} /> {r.stars}</span> : null}
-                          <span>{ago(r.pushedAt)}</span>
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
           </div>
           <p className="mono muted" style={{ margin: '18px 0 0', fontSize: 11 }}>Pulled from GitHub automatically · refreshes every 6 hours</p>
         </>
