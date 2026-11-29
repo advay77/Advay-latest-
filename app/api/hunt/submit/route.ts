@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { randomBytes } from 'node:crypto';
 import { cleanName, MAX_MS, MIN_MS, readToken, TOKEN_TTL_SEC } from '@/lib/hunt';
-import { addScore, claimNonce, hit, topScores } from '@/lib/store';
+import { addScore, claimNonce, describeError, hit, topScores } from '@/lib/store';
 import { clientIp } from '@/lib/ip';
 
 // Finishes a run. The time is measured from the token's start stamp to now,
@@ -30,7 +30,8 @@ export async function POST(req: Request) {
     const rank = await addScore({ name: n.name, ms, at: now, id });
     const top = await topScores(10);
     return NextResponse.json({ ms, rank, id, top }, { headers: { 'Cache-Control': 'no-store' } });
-  } catch {
-    return NextResponse.json({ error: 'Could not save your run.' }, { status: 500 });
+  } catch (e) {
+    console.error('[hunt] submit failed:', describeError(e));
+    return NextResponse.json({ error: `Could not save your run — ${describeError(e)}` }, { status: 500 });
   }
 }

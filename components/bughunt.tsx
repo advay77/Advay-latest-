@@ -47,7 +47,7 @@ export function useHunt(unlock: (k: AchKey) => void) {
   const [clientMs, setClientMs] = useState(0);
   const [lbOpen, setLbOpen] = useState(false);
   const startAt = useRef(0);
-  const token = useRef<Promise<string | null> | null>(null);
+  const token = useRef<Promise<{ token: string | null; error?: string }> | null>(null);
   const round = useRef(0);
   const deadRef = useRef<boolean[]>(BUGS.map(() => false));
 
@@ -95,8 +95,10 @@ export function useHunt(unlock: (k: AchKey) => void) {
         const myRound = round.current;
         token.current = fetch('/api/hunt/start', { method: 'POST' })
           .then((r) => r.json())
-          .then((j: { token?: string }) => (myRound === round.current ? j.token ?? null : null))
-          .catch(() => null);
+          .then((j: { token?: string; error?: string }) =>
+            myRound === round.current ? { token: j.token ?? null, error: j.error } : { token: null, error: 'This run was reset.' },
+          )
+          .catch(() => ({ token: null, error: 'Could not reach the server.' }));
         setPhase('playing');
         unlock('first');
       }
@@ -210,10 +212,11 @@ function WinModal() {
     const clean = name.trim();
     if (clean.length < 2) return setErr('Name needs at least 2 characters.');
     setStatus('saving');
-    const tok = await (hunt.token.current ?? Promise.resolve(null));
+    const started = await (hunt.token.current ?? Promise.resolve({ token: null, error: 'The run never started on the server.' }));
+    const tok = started.token;
     if (!tok) {
       setStatus('form');
-      return setErr('The leaderboard is offline right now, so this run could not be saved.');
+      return setErr(`This run could not be saved: ${started.error || 'the leaderboard is offline.'}`);
     }
     try {
       const r = await fetch('/api/hunt/submit', {

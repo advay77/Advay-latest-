@@ -31,7 +31,7 @@ export const storeSecretSeed = pgUrl || (redisToken ? redisUrl + redisToken : ''
 const g = globalThis as unknown as { __huntSql?: postgres.Sql; __huntReady?: Promise<void> };
 function sql(): postgres.Sql {
   // prepare:false keeps it working behind transaction poolers (Supabase :6543, Neon pooler).
-  g.__huntSql ??= postgres(pgUrl, { max: 3, prepare: false, idle_timeout: 20, ssl: /localhost|127\.0\.0\.1/.test(pgUrl) ? false : 'require' });
+  g.__huntSql ??= postgres(pgUrl, { max: 3, prepare: false, idle_timeout: 20, connect_timeout: 15, ssl: /localhost|127\.0\.0\.1/.test(pgUrl) ? false : 'require' });
   return g.__huntSql;
 }
 function ready(): Promise<void> {
@@ -166,4 +166,27 @@ export async function hit(key: string, windowSec: number): Promise<number> {
   const n = cur && cur.exp > now ? cur.n + 1 : 1;
   mem.hits.set(bucket, { n, exp: now + windowSec * 1000 });
   return n;
+}
+
+/** Short, credential-free description of an error for logs and API replies. */
+export function describeError(e: unknown): string {
+  const err = e as { code?: string; message?: string };
+  const msg = String(err?.message ?? e).replace(/postgres(ql)?:\/\/[^\s]+/gi, '[db-url]').slice(0, 160);
+  return err?.code ? `${err.code}: ${msg}` : msg;
+}
+
+/** Checks the store can be reached (and creates the tables if needed). */
+export async function health(): Promise<{ backend: typeof backend; ok: boolean; error?: string }> {
+  try {
+    if (backend === 'postgres') {
+      await ready();
+      await sql()`select 1`;
+    } else if (backend === 'redis') {
+      await redis(['PING']);
+    }
+    return { backend, ok: true };
+  } catch (e) {
+    console.error('[hunt] store health check failed:', describeError(e));
+    return { backend, ok: false, error: describeError(e) };
+  }
 }
