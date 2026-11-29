@@ -9,7 +9,13 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import './globals.css';
 
+// Absolute base for share-preview URLs: the production domain on Vercel.
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : 'http://localhost:3000';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'Advay Anand — Full-stack & AI developer',
   description:
     'Full-stack developer building AI products that ship. Hackathon winner, freelancer with 10+ projects delivered, interning at Vanna Protocol.',

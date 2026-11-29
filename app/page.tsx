@@ -1,7 +1,11 @@
 import { Experience } from '@/components/experience';
+import { GitHubSection } from '@/components/github-section';
 import { About, Bands, Clients, Contact, Focus, Footer, Hero, Journey, Nav, Preloader, Rails, Stack, Work } from '@/components/sections';
 
-export default function Home() {
+// Re-render at most every 6 hours so the GitHub numbers stay fresh.
+export const revalidate = 21600;
+
+export default async function Home() {
   return (
     <Experience>
       <a className="skip" href="#main">Skip to content</a>
@@ -24,6 +28,7 @@ export default function Home() {
         <Clients />
         <Journey />
         <Stack />
+        <GitHubSection />
         <Contact />
       </main>
       <Footer />

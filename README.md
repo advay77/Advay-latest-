@@ -42,6 +42,18 @@ Optional:
 
 With no database at all the game still plays, but scores are not saved.
 
+## Live GitHub section
+
+"Still shipping" pulls contributions, repos, stars, followers, languages and
+recently pushed repos for `advay77` on the server, cached for 6 hours. No setup
+needed; add `GITHUB_TOKEN` (a token with no scopes) only if you ever hit
+GitHub's rate limit. If GitHub is unreachable the section shows a link instead.
+
+## Share preview
+
+`app/opengraph-image.tsx` renders the card shown when the link is shared on
+LinkedIn, X or WhatsApp.
+
 ## How the leaderboard stays honest
 
 Anyone can play, so the browser is never trusted with the time:
