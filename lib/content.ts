@@ -75,7 +75,6 @@ export const clients: Client[] = [
     industry: 'Education',
     name: 'Edunex Global',
     brief: 'Website and enquiry flow for an international education consultancy.',
-    tags: ['React', 'Node', 'Gmail services'],
     highlight: { value: '57+', label: 'courses listed' },
     url: 'https://www.edunexglobal.com/',
   },

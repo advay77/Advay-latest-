@@ -28,6 +28,34 @@ export function ScrollFX() {
     );
     document.querySelectorAll('.rv, .contact-card').forEach((el) => io.observe(el));
 
+    // Numbers count up from zero the first time they come into view.
+    const counters = Array.from(document.querySelectorAll<HTMLElement>('[data-count]'));
+    const countRafs: number[] = [];
+    const countIo = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          countIo.unobserve(e.target);
+          const el = e.target as HTMLElement;
+          const to = Number(el.dataset.count) || 0;
+          const start = performance.now();
+          const step = (now: number) => {
+            const t = Math.min(1, (now - start) / 1400);
+            el.textContent = String(Math.round(to * (1 - Math.pow(1 - t, 3))));
+            if (t < 1) countRafs.push(requestAnimationFrame(step));
+          };
+          countRafs.push(requestAnimationFrame(step));
+        }
+      },
+      { threshold: 0.4 },
+    );
+    if (!calm) {
+      for (const el of counters) {
+        el.textContent = '0';
+        countIo.observe(el);
+      }
+    }
+
     const fills = Array.from(document.querySelectorAll<HTMLElement>('.sfill'));
     const draws = Array.from(document.querySelectorAll<HTMLElement>('[data-draw]'));
     const hsec = document.querySelector<HTMLElement>('[data-hscroll]');
@@ -109,6 +137,9 @@ export function ScrollFX() {
 
     return () => {
       io.disconnect();
+      countIo.disconnect();
+      countRafs.forEach(cancelAnimationFrame);
+      counters.forEach((el) => (el.textContent = el.dataset.count ?? el.textContent));
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('pointermove', onPointer);

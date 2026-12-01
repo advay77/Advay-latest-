@@ -724,30 +724,16 @@ html:not(.js) .sfill {
   flex-direction: column;
   justify-content: space-between;
 }
+.stat {
+  container-type: inline-size;
+}
 .stat-num {
-  font-size: clamp(72px, 8vw, 120px);
+  /* Sized to the tile so "500+" never spills out on narrow tiles. */
+  font-size: clamp(56px, 8vw, 120px);
+  font-size: min(120px, calc(100cqi / 4.6));
   line-height: 1;
   display: flex;
-}
-.odo {
-  display: inline-block;
-  height: 1em;
-  overflow: hidden;
-  vertical-align: top;
-}
-.odo-col {
-  display: flex;
-  flex-direction: column;
-  transform: translateY(0);
-  transition: transform 1.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.odo-col span {
-  height: 1em;
-  line-height: 1em;
-}
-.rv.in .odo-col,
-html:not(.js) .odo-col {
-  transform: translateY(calc(var(--d) * -1em));
+  white-space: nowrap;
 }
 
 /* ---------- focus panels ---------- */
@@ -2371,10 +2357,6 @@ kbd {
   .sfill {
     color: var(--text);
     background: none;
-  }
-  .odo-col {
-    transition: none;
-    transform: translateY(calc(var(--d) * -1em));
   }
   .contact-card {
     transform: none;

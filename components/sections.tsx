@@ -220,15 +220,9 @@ export function About() {
         {stats.map((s) => (
           <div key={s.label} className="stat rv">
             <span className="mono muted">{s.label}</span>
-            <span className="disp stat-num" aria-label={`${s.value}${s.suffix}`}>
-              {String(s.value).split('').map((d, i) => (
-                <span key={i} className="odo" aria-hidden>
-                  <span className="odo-col" style={{ ['--d' as string]: Number(d) }}>
-                    {Array.from({ length: 10 }, (_, k) => <span key={k}>{k}</span>)}
-                  </span>
-                </span>
-              ))}
-              <span className="accent" aria-hidden>{s.suffix}</span>
+            <span className="disp stat-num">
+              <span data-count={s.value}>{s.value}</span>
+              <span className="accent">{s.suffix}</span>
             </span>
           </div>
         ))}
