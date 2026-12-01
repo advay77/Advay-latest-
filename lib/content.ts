@@ -62,8 +62,8 @@ export type Client = {
   brief: string;
   url: string;
   tags?: string[];
-  /** Shown as a badge, e.g. for clients outside India. */
-  international?: boolean;
+  /** Set for clients outside India; shown as an "International · <country>" badge. */
+  country?: string;
   /** One standout number, shown large on the card. */
   highlight?: { value: string; label: string };
   result?: string;
@@ -80,26 +80,26 @@ export const clients: Client[] = [
   },
   {
     ini: 'EP',
-    industry: 'Education · Test prep',
+    industry: 'Warehousing · Logistics',
     name: 'Elite Prep Center',
-    brief: 'Website for a test-prep and coaching centre, built for an overseas client.',
-    international: true,
+    brief: 'Website for a US warehouse and prep centre.',
+    country: 'USA',
     url: 'https://eliteprepcenter.com/',
   },
   {
     ini: 'HS',
     industry: 'Healthcare',
     name: 'Healthcare Sustainability Network',
-    brief: 'Platform for a healthcare sustainability network, built for an overseas client.',
-    international: true,
+    brief: 'Platform for a healthcare sustainability network in the UAE.',
+    country: 'UAE',
     highlight: { value: '1,000+', label: 'users on the platform' },
     url: 'https://healthcaresustainabilitynetwork.com/',
   },
   {
     ini: 'MR',
-    industry: '[Industry]',
+    industry: 'Electric vehicles',
     name: 'Mriga',
-    brief: '[One line: what Mriga is and what you built]',
+    brief: 'Website for an electric-scooter brand — three models, with an enquiry flow for buyers.',
     url: 'https://mriga-taupe.vercel.app/',
   },
 ];

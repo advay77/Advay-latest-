@@ -328,8 +328,8 @@ export function Clients() {
                 <span className="fini">{c.ini}</span>
                 <span className="farrow"><ArrowUpRight /></span>
               </div>
-              {c.international ? (
-                <span className="intl mono"><Globe /> International client</span>
+              {c.country ? (
+                <span className="intl mono"><Globe /> International · {c.country}</span>
               ) : null}
               <span className="mono accent-text">{c.industry}</span>
               <h3 className="disp fname">{c.name}</h3>
