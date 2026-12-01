@@ -107,13 +107,13 @@ export function Terminal() {
         case 'whoami':
           say(profile.name, 'acc');
           say('Full-stack developer · AI integrations · ML models');
-          say('Intern @ Vanna Protocol · 10+ freelance projects · Techsprint GDG winner', 'mut');
+          say('AI/ML Engineer @ Vanna Protocol · 10+ freelance projects · Techsprint GDG winner', 'mut');
           break;
         case 'neofetch': {
           unlock('neofetch');
           const info = [
             ['', 'advay@portfolio'], ['', '---------------'], ['OS', 'advay-os 2.0'], ['Role', 'Full-stack · AI · ML'],
-            ['Now', 'Intern @ Vanna Protocol'], ['Wins', 'Techsprint GDG #1 · 3× finalist'], ['Shipped', '10+ freelance projects'],
+            ['Now', 'AI/ML Engineer @ Vanna Protocol'], ['Wins', 'Techsprint GDG #1 · 3× finalist'], ['Shipped', '10+ freelance projects'],
             ['Community', 'TechMasters 500+ · GSA lead'], ['Stack', 'Next.js · Node · Mongo · Postgres'], ['Uptime', 'always shipping'],
           ];
           info.forEach(([k, v], i) => out.push({ art: pad(LOGO[i] ?? '', 21), text: (k ? pad(k + ':', 11) : '') + v }));
@@ -147,7 +147,7 @@ export function Terminal() {
           break;
         case 'experience':
           say('Internships', 'acc');
-          internships.forEach((x) => say(`  ${pad(x.company, 16)} ${x.current ? '(now)' : x.when}`));
+          internships.forEach((x) => say(`  ${pad(x.company, 16)} ${pad(x.role, 20)} ${x.when}`));
           say('Community', 'acc');
           say('  TechMasters — 500+ developers · GSA — Mentor & Tech Lead');
           break;

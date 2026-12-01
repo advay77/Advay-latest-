@@ -10,7 +10,7 @@ export const profile = {
   resume: '[YOUR RESUME LINK]',
   roles: ['AI agents', 'full-stack apps', 'ML features', 'hackathon winners', 'things that ship'],
   statement:
-    'Not just a developer — a system that evolves with every bug fixed. Hackathon winner, freelancer, community builder, and currently interning at Vanna Protocol.',
+    'Not just a developer — a system that evolves with every bug fixed. Hackathon winner, freelancer, community builder, and currently an AI/ML engineer at Vanna Protocol.',
   quote: "Code like there's no tomorrow. Debug like you built the Matrix.",
 };
 
@@ -24,7 +24,7 @@ export const socials = [
 
 export const stats = [
   { label: 'Hackathons', value: 5, suffix: '+' },
-  { label: 'Internships', value: 4, suffix: '' },
+  { label: 'Internships', value: 3, suffix: '' },
   { label: 'Freelance projects', value: 10, suffix: '+' },
   { label: 'Community reach', value: 500, suffix: '+' },
 ];
@@ -73,10 +73,9 @@ export const testimonials = [
 ];
 
 export const internships = [
-  { company: 'Vanna Protocol', role: '[role]', when: 'Now', current: true },
-  { company: 'Growbinar', role: '[role]', when: '[year]', current: false },
-  { company: 'Crensa', role: '[role]', when: '[year]', current: false },
-  { company: 'Vision-Mentix', role: '[role]', when: '[year]', current: false },
+  { company: 'Crensa', role: 'Frontend Engineer', when: '2025', current: false },
+  { company: 'Vision-Mentix', role: 'SDE Intern', when: '2025', current: false },
+  { company: 'Vanna Protocol', role: 'AI/ML Engineer', when: 'Present', current: true },
 ];
 
 export const community = [

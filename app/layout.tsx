@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Advay Anand — Full-stack & AI developer',
   description:
-    'Full-stack developer building AI products that ship. Hackathon winner, freelancer with 10+ projects delivered, interning at Vanna Protocol.',
+    'Full-stack developer building AI products that ship. Hackathon winner, freelancer with 10+ projects delivered, AI/ML engineer at Vanna Protocol.',
   openGraph: {
     title: 'Advay Anand — Full-stack & AI developer',
     description: 'AI agents, full-stack apps and ML features. Hackathon winner and freelancer.',
