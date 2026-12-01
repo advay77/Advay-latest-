@@ -55,13 +55,53 @@ export const projects: Project[] = [
   { name: 'Cursed-Code', ini: 'CC', tag: 'Platform · Events', desc: 'CTF & hackathon hosting platform.', stack: 'React · Game APIs', url: 'https://capture-the-flag-kappa.vercel.app/' },
 ];
 
-export type Client = { ini: string; industry: string; name: string; brief: string; tags: string[]; result: string; url: string };
+export type Client = {
+  ini: string;
+  industry: string;
+  name: string;
+  brief: string;
+  url: string;
+  tags?: string[];
+  /** Shown as a badge, e.g. for clients outside India. */
+  international?: boolean;
+  /** One standout number, shown large on the card. */
+  highlight?: { value: string; label: string };
+  result?: string;
+};
 
 export const clients: Client[] = [
-  { ini: 'EG', industry: 'Education', name: 'Edunex Global', brief: 'Website and enquiry flow for an international education consultancy.', tags: ['React', 'Node', 'Gmail services'], result: '[result]', url: 'https://www.edunexglobal.com/' },
-  { ini: '[ ]', industry: '[Industry]', name: '[Client name]', brief: '[One line: what you built for them]', tags: ['[Stack]', '[Stack]'], result: '[result]', url: '#clients' },
-  { ini: '[ ]', industry: '[Industry]', name: '[Client name]', brief: '[One line: what you built for them]', tags: ['[Stack]', '[Stack]'], result: '[result]', url: '#clients' },
-  { ini: '[ ]', industry: '[Industry]', name: '[Client name]', brief: '[One line: what you built for them]', tags: ['[Stack]', '[Stack]'], result: '[result]', url: '#clients' },
+  {
+    ini: 'EG',
+    industry: 'Education',
+    name: 'Edunex Global',
+    brief: 'Website and enquiry flow for an international education consultancy.',
+    tags: ['React', 'Node', 'Gmail services'],
+    url: 'https://www.edunexglobal.com/',
+  },
+  {
+    ini: 'EP',
+    industry: 'Education · Test prep',
+    name: 'Elite Prep Center',
+    brief: 'Website for a test-prep and coaching centre, built for an overseas client.',
+    international: true,
+    url: 'https://eliteprepcenter.com/',
+  },
+  {
+    ini: 'HS',
+    industry: 'Healthcare',
+    name: 'Healthcare Sustainability Network',
+    brief: 'Platform for a healthcare sustainability network, built for an overseas client.',
+    international: true,
+    highlight: { value: '1,000+', label: 'users on the platform' },
+    url: 'https://healthcaresustainabilitynetwork.com/',
+  },
+  {
+    ini: 'MR',
+    industry: '[Industry]',
+    name: 'Mriga',
+    brief: '[One line: what Mriga is and what you built]',
+    url: 'https://mriga-taupe.vercel.app/',
+  },
 ];
 
 export const clientStats = { delivered: '10+', industries: '[N]' };

@@ -19,7 +19,7 @@ import {
 } from '@/lib/content';
 import { logoRow, toolGroups } from '@/lib/icons';
 import { AchButton, ActionButton, MenuButton, ThemeButton } from './controls';
-import { ArrowDown, ArrowRight, ArrowUpRight, Code, Flag, Quote, Sparkle, Star, Trophy } from './icons';
+import { ArrowDown, ArrowRight, ArrowUpRight, Code, Flag, Globe, Quote, Sparkle, Star, Trophy } from './icons';
 
 const navItems = [
   { href: '#about', n: '01', label: 'About' },
@@ -328,13 +328,27 @@ export function Clients() {
                 <span className="fini">{c.ini}</span>
                 <span className="farrow"><ArrowUpRight /></span>
               </div>
+              {c.international ? (
+                <span className="intl mono"><Globe /> International client</span>
+              ) : null}
               <span className="mono accent-text">{c.industry}</span>
-              <h3 className="disp" style={{ margin: 0, fontSize: 'clamp(28px, 2.6vw, 38px)', lineHeight: 0.95 }}>{c.name}</h3>
+              <h3 className="disp fname">{c.name}</h3>
               <p className="muted" style={{ margin: 0, fontSize: 15, flexGrow: 1 }}>{c.brief}</p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {c.tags.map((t, k) => <span key={k} className="fchip">{t}</span>)}
-              </div>
-              <div className="fresult"><span className="mono" style={{ fontSize: 11 }}>Result</span><strong style={{ fontWeight: 600 }}>{c.result}</strong></div>
+              {c.highlight ? (
+                <div className="fhl">
+                  <span className="disp">{c.highlight.value}</span>
+                  <span className="mono">{c.highlight.label}</span>
+                </div>
+              ) : null}
+              {c.tags?.length ? (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {c.tags.map((tg, k) => <span key={k} className="fchip">{tg}</span>)}
+                </div>
+              ) : null}
+              {c.result ? (
+                <div className="fresult"><span className="mono" style={{ fontSize: 11 }}>Result</span><strong style={{ fontWeight: 600 }}>{c.result}</strong></div>
+              ) : null}
+              <div className="fresult"><span className="mono" style={{ fontSize: 11 }}>Live</span><span className="mono furl">{c.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span></div>
             </a>
           ))}
         </div>

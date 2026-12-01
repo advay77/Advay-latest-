@@ -2548,3 +2548,61 @@ kbd {
   font-size: 15px;
   line-height: 1.5;
 }
+.fcard {
+  container-type: inline-size;
+}
+.fname {
+  margin: 0;
+  line-height: 1;
+  /* Sentence case and a little less width than the display style, so long
+     names like "Healthcare Sustainability Network" wrap by word and fit. */
+  text-transform: none;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-size: min(34px, calc(100cqi / 9.4));
+}
+.intl {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 10px;
+}
+.fcard:hover .intl {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+.fhl {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--accent);
+}
+.fhl .disp {
+  font-size: min(44px, calc(100cqi / 6));
+  line-height: 1;
+  color: var(--accent);
+}
+.fhl .mono {
+  font-size: 11px;
+}
+.fcard:hover .fhl {
+  border-color: var(--on-accent);
+}
+.fcard:hover .fhl .disp {
+  color: var(--on-accent);
+}
+.furl {
+  font-size: 11px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

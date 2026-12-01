@@ -63,6 +63,9 @@ export const Quote = ({ size = 40 }: P) => (
     <path d="M10 7H6a3 3 0 0 0-3 3v7h7v-7H6a1 1 0 0 1 1-1h3V7zm11 0h-4a3 3 0 0 0-3 3v7h7v-7h-4a1 1 0 0 1 1-1h3V7z" />
   </svg>
 );
+export const Globe = ({ size = 14 }: P) => (
+  <svg {...base(size)}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+);
 export const BugMini = ({ size = 18 }: P) => (
   <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
     <ellipse cx="16" cy="19" rx="6.5" ry="8.5" fill="var(--accent)" />
