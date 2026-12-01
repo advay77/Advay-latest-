@@ -76,6 +76,7 @@ export const clients: Client[] = [
     name: 'Edunex Global',
     brief: 'Website and enquiry flow for an international education consultancy.',
     tags: ['React', 'Node', 'Gmail services'],
+    highlight: { value: '57+', label: 'courses listed' },
     url: 'https://www.edunexglobal.com/',
   },
   {
@@ -84,6 +85,7 @@ export const clients: Client[] = [
     name: 'Elite Prep Center',
     brief: 'Website for a US warehouse and prep centre.',
     country: 'USA',
+    highlight: { value: '500+', label: 'orders handled' },
     url: 'https://eliteprepcenter.com/',
   },
   {
@@ -100,6 +102,7 @@ export const clients: Client[] = [
     industry: 'Electric vehicles',
     name: 'Mriga',
     brief: 'Website for an electric-scooter brand — three models, with an enquiry flow for buyers.',
+    highlight: { value: '100+', label: 'enquiries already booked' },
     url: 'https://mriga-taupe.vercel.app/',
   },
 ];

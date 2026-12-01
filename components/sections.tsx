@@ -334,15 +334,15 @@ export function Clients() {
               <span className="mono accent-text">{c.industry}</span>
               <h3 className="disp fname">{c.name}</h3>
               <p className="muted" style={{ margin: 0, fontSize: 15, flexGrow: 1 }}>{c.brief}</p>
+              {c.tags?.length ? (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {c.tags.map((tg, k) => <span key={k} className="fchip">{tg}</span>)}
+                </div>
+              ) : null}
               {c.highlight ? (
                 <div className="fhl">
                   <span className="disp">{c.highlight.value}</span>
                   <span className="mono">{c.highlight.label}</span>
-                </div>
-              ) : null}
-              {c.tags?.length ? (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                  {c.tags.map((tg, k) => <span key={k} className="fchip">{tg}</span>)}
                 </div>
               ) : null}
               {c.result ? (
