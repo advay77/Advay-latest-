@@ -2542,3 +2542,9 @@ kbd {
     padding: 20px;
   }
 }
+.tl-work {
+  margin: 8px 0 0;
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 1.5;
+}

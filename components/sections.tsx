@@ -395,6 +395,7 @@ export function Journey() {
                     {x.current ? <span className="mono now-badge">{x.when}</span> : <span className="mono muted" style={{ fontSize: 11 }}>{x.when}</span>}
                   </div>
                   <div className="mono muted" style={{ marginTop: 6 }}>{x.role}</div>
+                  {x.work ? <p className="tl-work">{x.work}</p> : null}
                 </li>
               ))}
             </ol>

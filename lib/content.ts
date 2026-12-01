@@ -72,10 +72,17 @@ export const testimonials = [
   { ini: '[ ]', quote: '[Client quote — speed, communication, or the result you delivered]', name: '[Client name]', role: '[Role, Company]' },
 ];
 
-export const internships = [
-  { company: 'Crensa', role: 'Frontend Engineer', when: '2025', current: false },
+// Newest first. `work` is an optional one-line summary shown under the role.
+export const internships: { company: string; role: string; when: string; current: boolean; work?: string }[] = [
+  {
+    company: 'Vanna Protocol',
+    role: 'AI/ML Engineer',
+    when: 'Present',
+    current: true,
+    work: 'Building and shipping AI/ML features — LLM integrations, models and the pipelines behind them.',
+  },
   { company: 'Vision-Mentix', role: 'SDE Intern', when: '2025', current: false },
-  { company: 'Vanna Protocol', role: 'AI/ML Engineer', when: 'Present', current: true },
+  { company: 'Crensa', role: 'Frontend Engineer', when: '2025', current: false },
 ];
 
 export const community = [
