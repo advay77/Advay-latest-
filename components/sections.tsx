@@ -19,6 +19,7 @@ import {
 } from '@/lib/content';
 import { logoRow, toolGroups } from '@/lib/icons';
 import { AchButton, ActionButton, MenuButton, ThemeButton } from './controls';
+import { ContactForm } from './contact-form';
 import { ArrowDown, ArrowRight, ArrowUpRight, Code, Flag, Globe, Quote, Sparkle, Star, Trophy } from './icons';
 
 const navItems = [
@@ -502,11 +503,8 @@ export function Contact() {
         <div className="wrap">
           <div className="mono" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 24px', justifyContent: 'space-between' }}>
             <span>( 06 ) Contact</span>
-            <span>Freelance · Internships · Hackathon teams</span>
+            <span>Freelance · Full-time · Hackathon teams</span>
           </div>
-          <p style={{ margin: '36px 0 0', maxWidth: 720, fontFamily: 'Syne, sans-serif', fontWeight: 600, fontSize: 'clamp(22px, 2.6vw, 36px)', lineHeight: 1.15, letterSpacing: '-0.02em' }}>
-            Got a product, a startup or a hackathon team that needs a builder? Let&apos;s make it real.
-          </p>
         </div>
         <a className="contact-big" href={`mailto:${profile.email}`} data-action="hire" data-cursor="Say hi" aria-label={`Email ${profile.name}`}>
           <span className="marquee" aria-hidden>
@@ -515,13 +513,17 @@ export function Contact() {
             ))}
           </span>
         </a>
-        <div className="wrap" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 20 }}>
-          <a className="btn btn-ink mono" href={`mailto:${profile.email}`} data-action="hire" style={{ minHeight: 62, fontSize: 14 }}>{profile.email} →</a>
-          <div className="mono" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            {socials.map((s) => (
-              <a key={s.label} className="btn on-accent-btn" href={s.href} target="_blank" rel="noopener noreferrer" style={{ minHeight: 50, padding: '0 20px' }}>{s.label}</a>
-            ))}
+        <div className="wrap contact-grid">
+          <div className="contact-side">
+            <p className="contact-lede">Got a product, a startup or a hackathon team that needs a builder? Let&apos;s make it real.</p>
+            <a className="btn btn-ink mono contact-mail" href={`mailto:${profile.email}`} data-action="hire">{profile.email} →</a>
+            <div className="mono" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              {socials.map((s) => (
+                <a key={s.label} className="btn on-accent-btn" href={s.href} target="_blank" rel="noopener noreferrer" style={{ minHeight: 48, padding: '0 18px' }}>{s.label}</a>
+              ))}
+            </div>
           </div>
+          <ContactForm />
         </div>
       </div>
     </section>

@@ -2602,3 +2602,150 @@ kbd {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* ---------- contact form ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+.contact-side {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+.contact-lede {
+  margin: 0;
+  max-width: 560px;
+  font-family: Syne, sans-serif;
+  font-weight: 600;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.contact-mail {
+  align-self: flex-start;
+  min-height: 60px;
+  font-size: 13px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cform {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(20px, 2.6vw, 30px);
+  border-radius: 24px;
+  background: rgba(0, 0, 0, 0.1);
+  border: 1.5px solid var(--on-accent);
+}
+.cform.sent {
+  gap: 18px;
+  min-height: 300px;
+  justify-content: center;
+}
+.ctopics {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ctopics legend {
+  margin-bottom: 10px;
+  font-size: 11px;
+}
+.ctopic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--on-accent);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.ctopic input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.ctopic.on {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+.ctopic:has(input:focus-visible) {
+  outline: 2px solid var(--on-accent);
+  outline-offset: 3px;
+}
+.crow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 14px;
+}
+.cfield {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.cfield .mono {
+  font-size: 11px;
+}
+.cfield input,
+.cfield textarea {
+  width: 100%;
+  min-width: 0;
+  border-radius: 14px;
+  border: 1.5px solid var(--on-accent);
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 16px;
+  padding: 14px 16px;
+}
+.cfield input {
+  height: 52px;
+}
+.cfield textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+}
+.cfield input::placeholder,
+.cfield textarea::placeholder {
+  color: var(--on-accent);
+  opacity: 0.55;
+}
+.cfield input:focus-visible,
+.cfield textarea:focus-visible {
+  outline: 2px solid var(--on-accent);
+  outline-offset: 2px;
+}
+.cfield [aria-invalid='true'] {
+  border-width: 2.5px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.cerr {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--on-accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

@@ -54,6 +54,15 @@ GitHub's rate limit. If GitHub is unreachable the section shows a link instead.
 `app/opengraph-image.tsx` renders the card shown when the link is shared on
 LinkedIn, X or WhatsApp.
 
+## Contact form messages
+
+Messages from the contact form are saved in the same database, in the
+`contact_messages` table. To read them: Neon console → your project →
+**Tables** → `contact_messages`, or run
+`select created_at, name, email, topic, message from contact_messages order by created_at desc;`
+in the SQL editor. Bots are filtered with a hidden field and a per-IP limit
+(5 messages per 10 minutes).
+
 ## How the leaderboard stays honest
 
 Anyone can play, so the browser is never trusted with the time:

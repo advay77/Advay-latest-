@@ -6,7 +6,7 @@ export const profile = {
   name: 'Advay Anand',
   first: 'Advay',
   last: 'Anand',
-  email: '[YOUR EMAIL]',
+  email: 'advayanand87@gmail.com',
   resume: '[YOUR RESUME LINK]',
   roles: ['AI agents', 'full-stack apps', 'ML features', 'hackathon winners', 'things that ship'],
   statement:
@@ -106,7 +106,7 @@ export const clients: Client[] = [
   },
 ];
 
-export const clientStats = { delivered: '10+', industries: '[N]' };
+export const clientStats = { delivered: '10+', industries: '4' };
 
 export const testimonials = [
   { ini: 'EG', quote: '[Quote from Edunex Global — what it was like working with Advay, 1–2 lines]', name: '[Client name]', role: '[Role], Edunex Global' },
@@ -147,3 +147,6 @@ export type Tool = { name: string; icon?: string; stroke?: string };
 
 export const marqueeA = ['React', 'Next.js', 'Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'Supabase', 'Firebase', 'AWS', 'Vercel'];
 export const marqueeB = ['Full Stack', 'AI Agents', 'ML Models', 'Hackathons', 'Freelance', 'Open Source'];
+
+/** Choices on the contact form. */
+export const contactTopics = ['Freelance project', 'Full-time role', 'Internship', 'Hackathon team', 'Something else'] as const;

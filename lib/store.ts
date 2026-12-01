@@ -41,6 +41,7 @@ function ready(): Promise<void> {
     await db`create index if not exists hunt_scores_ms on hunt_scores (ms)`;
     await db`create table if not exists hunt_nonces (nonce text primary key, exp bigint not null)`;
     await db`create table if not exists hunt_hits (key text primary key, n integer not null, exp bigint not null)`;
+    await db`create table if not exists contact_messages (id text primary key, created_at timestamptz not null default now(), name text not null, email text not null, topic text not null, message text not null)`;
   })().catch((e) => {
     g.__huntReady = undefined;
     throw e;
@@ -189,4 +190,22 @@ export async function health(): Promise<{ backend: typeof backend; ok: boolean; 
     console.error('[hunt] store health check failed:', describeError(e));
     return { backend, ok: false, error: describeError(e) };
   }
+}
+
+// ---------- contact form ----------
+export type ContactMessage = { id: string; name: string; email: string; topic: string; message: string };
+const memMessages: (ContactMessage & { at: number })[] = [];
+
+/** Saves a contact-form message. Read them in the Neon console → Tables → contact_messages. */
+export async function saveMessage(m: ContactMessage): Promise<void> {
+  if (backend === 'postgres') {
+    await ready();
+    await sql()`insert into contact_messages (id, name, email, topic, message) values (${m.id}, ${m.name}, ${m.email}, ${m.topic}, ${m.message})`;
+    return;
+  }
+  if (backend === 'redis') {
+    await redis(['LPUSH', 'contact:messages', JSON.stringify({ ...m, at: Date.now() })]);
+    return;
+  }
+  memMessages.unshift({ ...m, at: Date.now() });
 }
