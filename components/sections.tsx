@@ -126,12 +126,6 @@ export function Nav() {
 export function Hero() {
   return (
     <section className="wrap hero" id="top" aria-label="Introduction">
-      <div className="hero-dot" aria-hidden />
-      <div className="mono fade hero-meta">
-        <span>( Full Stack · AI · ML )</span>
-        <span>Based on GitHub — advay77</span>
-        <span>Scroll ↓</span>
-      </div>
 
       <h1 className="disp hero-name">
         <span className="sr-only">{profile.name}</span>
