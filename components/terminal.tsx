@@ -116,7 +116,11 @@ export function Terminal() {
             ['Now', 'AI/ML Engineer @ Vanna Protocol'], ['Wins', 'Techsprint GDG #1 · 3× finalist'], ['Shipped', '10+ freelance projects'],
             ['Community', 'TechMasters 500+ · GSA lead'], ['Stack', 'Next.js · Node · Mongo · Postgres'], ['Uptime', 'always shipping'],
           ];
-          info.forEach(([k, v], i) => out.push({ art: pad(LOGO[i] ?? '', 21), text: (k ? pad(k + ':', 11) : '') + v }));
+          // Narrow screens (phones) get the info without the ASCII logo, so lines don't wrap.
+          const narrow = typeof window !== 'undefined' && window.innerWidth < 640;
+          info.forEach(([k, v], i) =>
+            out.push(narrow ? { text: (k ? pad(k + ':', 11) : '') + v } : { art: pad(LOGO[i] ?? '', 21), text: (k ? pad(k + ':', 11) : '') + v }),
+          );
           break;
         }
         case 'about':
