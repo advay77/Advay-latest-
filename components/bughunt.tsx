@@ -298,6 +298,9 @@ function WinModal() {
 
 export function BugHunt() {
   const { hunt, setCursorLabel } = useExperience();
+  // When a bug dies it stops taking the pointer, which fires pointerleave at
+  // once; remember the hit so that doesn't wipe the "+1" flash.
+  const lastHit = useRef(0);
   return (
     <>
       {hunt.visible && hunt.phase !== 'won'
@@ -308,18 +311,26 @@ export function BugHunt() {
               className={`bug ${b.r}${hunt.dead[i] ? ' dead' : ''}`}
               style={{ left: `${b.l}%`, top: `${b.t}%`, animationDuration: `${b.dur}s`, animationDelay: `${b.del}s` }}
               aria-label={`Squash bug ${i + 1}`}
-              onClick={() => hunt.kill(i)}
-              onPointerEnter={() => setCursorLabel('Squash')}
-              onPointerLeave={() => setCursorLabel('')}
+              onClick={() => {
+                hunt.kill(i);
+                // Brief "+1" flash in the cursor ring, then back to normal.
+                lastHit.current = Date.now();
+                setCursorLabel('@hit');
+                setTimeout(() => setCursorLabel(''), 450);
+              }}
+              onPointerEnter={() => setCursorLabel('@target')}
+              onPointerLeave={() => {
+                if (Date.now() - lastHit.current > 450) setCursorLabel('');
+              }}
               tabIndex={hunt.dead[i] ? -1 : 0}
             >
               {!hunt.dead[i] ? (
                 <svg className="bb" viewBox="0 0 32 32" aria-hidden>
-                  <g className="legs" stroke="currentColor" strokeWidth={2} strokeLinecap="round" fill="none">
+                  <g className="legs bug-lit" stroke="currentColor" strokeWidth={2} strokeLinecap="round" fill="none">
                     <path d="M10 13l-5-3M10 18H4M10 23l-5 3M22 13l5-3M22 18h6M22 23l5 3" />
                   </g>
-                  <path d="M14 7l-2-4M18 7l2-4" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" fill="none" />
-                  <ellipse cx="16" cy="9.5" rx="4" ry="3.5" fill="currentColor" />
+                  <path className="bug-lit" d="M14 7l-2-4M18 7l2-4" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" fill="none" />
+                  <ellipse className="bug-lit" cx="16" cy="9.5" rx="4" ry="3.5" fill="currentColor" />
                   <ellipse cx="16" cy="19" rx="6.5" ry="8.5" fill="var(--accent)" />
                   <path d="M16 11.5v15" stroke="var(--bg)" strokeWidth={1.5} />
                   <circle cx="13.5" cy="17" r="1.3" fill="var(--bg)" />

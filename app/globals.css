@@ -2749,3 +2749,53 @@ kbd {
   height: 1px;
   overflow: hidden;
 }
+
+/* ---------- bug shadows, aiming reticle, terminal cursor ---------- */
+/* Only the light parts (legs, antennae, head) cast a shadow; the orange body stays flat. */
+.bug .bug-lit {
+  filter: drop-shadow(0 1.5px 1px rgba(0, 0, 0, 0.6));
+}
+[data-theme='light'] .bug .bug-lit {
+  filter: drop-shadow(0 1.5px 1px rgba(0, 0, 0, 0.28));
+}
+.cring.target {
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.cring .reticle {
+  animation: spin 4s linear infinite;
+}
+.cring.hit {
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  background: var(--accent);
+  border-color: var(--accent);
+  animation: hitpop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cring.hit .clab {
+  opacity: 1;
+  font-size: 15px;
+  font-weight: 500;
+}
+/* A shock-wave around the ring; box-shadow so the ring itself never moves. */
+@keyframes hitpop {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent); }
+  to { box-shadow: 0 0 0 22px transparent; }
+}
+.cdot.off,
+.cring.off {
+  opacity: 0;
+}
+/* A real terminal feel: I-beam over the text, pointer on the controls. */
+.twin {
+  cursor: text;
+}
+.twin button,
+.twin a {
+  cursor: pointer;
+}
