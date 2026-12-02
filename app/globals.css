@@ -1948,7 +1948,7 @@ kbd {
 }
 .achgrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
   gap: 10px;
 }
 .ach {
@@ -1974,12 +1974,18 @@ kbd {
   color: var(--muted);
   border-style: dashed;
 }
+.ach {
+  container-type: inline-size;
+}
 .ach strong {
   font-family: Syne, sans-serif;
   font-weight: 800;
-  font-size: 17px;
+  /* Sized to the card so the longest name ("Exterminator", 12 letters)
+     always fits on one line, whatever the card width. */
+  font-size: min(18px, calc(100cqi / 13));
   letter-spacing: -0.02em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* ---------- terminal ---------- */
