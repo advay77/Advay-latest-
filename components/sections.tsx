@@ -355,9 +355,6 @@ export function Clients() {
           <div className="tmarq">
             {loop.map((q, i) => (
               <figure key={i} className="tcard" aria-hidden={i >= testimonials.length}>
-                {q.country ? (
-                  <span className="intl mono"><Globe /> International · {q.country}</span>
-                ) : null}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <Quote />
                   <span className="accent" style={{ display: 'inline-flex', gap: 3 }} aria-label="5 out of 5">
@@ -370,6 +367,9 @@ export function Clients() {
                   <span style={{ display: 'flex', flexDirection: 'column' }}>
                     <strong style={{ fontWeight: 600 }}>{q.name}</strong>
                     <span className="mono muted" style={{ fontSize: 11 }}>{q.role}</span>
+                    {q.country ? (
+                      <span className="intl mono" style={{ marginTop: 8 }}><Globe /> International · {q.country}</span>
+                    ) : null}
                   </span>
                 </figcaption>
               </figure>

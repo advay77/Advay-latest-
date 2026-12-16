@@ -1127,10 +1127,18 @@ html:not(.js) .sfill {
 }
 .tcard figcaption {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
+  /* Room for a two-line role plus the International badge, so every card's footer line sits at the same height. */
+  min-height: 112px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
+}
+@media (max-width: 480px) {
+  /* The role wraps to three lines on phones. */
+  .tcard figcaption {
+    min-height: 128px;
+  }
 }
 .avatar {
   width: 44px;
