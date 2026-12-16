@@ -291,7 +291,10 @@ export function Work() {
 }
 
 export function Clients() {
-  const loop = [...testimonials, ...testimonials];
+  // The marquee scrolls by half its width, so each half must be wider than the screen:
+  // repeat a short list until a half holds at least six cards.
+  const half = Array.from({ length: Math.ceil(6 / testimonials.length) }, () => testimonials).flat();
+  const loop = [...half, ...half];
   return (
     <section id="clients" className="section" style={{ overflow: 'hidden' }}>
       <div className="wrap">
@@ -352,6 +355,9 @@ export function Clients() {
           <div className="tmarq">
             {loop.map((q, i) => (
               <figure key={i} className="tcard" aria-hidden={i >= testimonials.length}>
+                {q.country ? (
+                  <span className="intl mono"><Globe /> International · {q.country}</span>
+                ) : null}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <Quote />
                   <span className="accent" style={{ display: 'inline-flex', gap: 3 }} aria-label="5 out of 5">

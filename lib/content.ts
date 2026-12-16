@@ -71,12 +71,12 @@ export type Client = {
 
 export const clients: Client[] = [
   {
-    ini: 'EG',
-    industry: 'Education',
-    name: 'Edunex Global',
-    brief: 'Website and enquiry flow for an international education consultancy.',
-    highlight: { value: '57+', label: 'courses listed' },
-    url: 'https://www.edunexglobal.com/',
+    ini: 'AC',
+    industry: 'Education · Counselling',
+    name: 'Aatrye Counselling',
+    brief: 'Website and enquiry flow for a NEET UG & PG admission counselling service in Delhi.',
+    highlight: { value: '40+', label: 'queries received' },
+    url: 'https://www.aatryecounselling.in/',
   },
   {
     ini: 'EP',
@@ -108,10 +108,29 @@ export const clients: Client[] = [
 
 export const clientStats = { delivered: '10+', industries: '4' };
 
-export const testimonials = [
-  { ini: 'EG', quote: '[Quote from Edunex Global — what it was like working with Advay, 1–2 lines]', name: '[Client name]', role: '[Role], Edunex Global' },
-  { ini: '[ ]', quote: '[Client quote — the problem you solved and how it felt to work together]', name: '[Client name]', role: '[Role, Company]' },
-  { ini: '[ ]', quote: '[Client quote — speed, communication, or the result you delivered]', name: '[Client name]', role: '[Role, Company]' },
+export type Testimonial = {
+  ini: string;
+  quote: string;
+  name: string;
+  role: string;
+  /** Set for clients outside India; shown as an "International · <country>" badge. */
+  country?: string;
+};
+
+export const testimonials: Testimonial[] = [
+  {
+    ini: 'K',
+    quote: 'Amazing experience working with Advay! He understood my requirements perfectly, communicated clearly, and delivered beyond expectations. His professionalism, support, and dedication made the entire process smooth and hassle-free. Highly recommended!',
+    name: 'Kiran',
+    role: 'Counsellor',
+  },
+  {
+    ini: 'NJ',
+    quote: 'Advay demonstrated excellent technical expertise and professionalism throughout the development of our website. His attention to detail, responsiveness, and ability to deliver exactly as envisioned made the entire collaboration seamless. We highly appreciate his work and look forward to a long-term association.',
+    name: 'Dr. Nishant Jaiswal',
+    role: 'Founder, Healthcare Sustainability Network',
+    country: 'Dubai, UAE',
+  },
 ];
 
 // Newest first. `work` is an optional one-line summary shown under the role.
