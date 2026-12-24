@@ -11,6 +11,7 @@ import {
   internships,
   marqueeA,
   marqueeB,
+  processSteps,
   profile,
   projects,
   socials,
@@ -36,7 +37,7 @@ function Label({ n, children }: { n: string; children: React.ReactNode }) {
     <div className="mono label rv">
       <span className="num">( {n} )</span>
       <span className="line" />
-      <span>{children}</span>
+      <span data-scramble="">{children}</span>
     </div>
   );
 }
@@ -376,6 +377,45 @@ export function Clients() {
             ))}
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+const stepArt = [
+  // Discover: a lens sweeping
+  <svg key="d" viewBox="0 0 80 80" aria-hidden><g className="sa-lens"><circle cx="34" cy="34" r="18" fill="none" stroke="currentColor" strokeWidth="5" /><path d="M47 47l14 14" stroke="currentColor" strokeWidth="6" strokeLinecap="round" /></g></svg>,
+  // Design: screens stacking
+  <svg key="s" viewBox="0 0 80 80" aria-hidden><rect className="sa-s1" x="12" y="14" width="44" height="30" rx="5" fill="none" stroke="currentColor" strokeWidth="4" /><rect className="sa-s2" x="24" y="34" width="44" height="30" rx="5" fill="var(--accent)" /></svg>,
+  // Build: brackets with a blinking caret
+  <svg key="b" viewBox="0 0 80 80" aria-hidden><path d="M28 22L12 40l16 18M52 22l16 18-16 18" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><rect className="sa-caret" x="37" y="28" width="6" height="24" fill="var(--accent)" /></svg>,
+  // Launch: an arrow lifting off
+  <svg key="l" viewBox="0 0 80 80" aria-hidden><g className="sa-up"><path d="M40 12l16 22H46v22H34V34H24z" fill="var(--accent)" /></g><path d="M22 68h36" stroke="currentColor" strokeWidth="5" strokeLinecap="round" /></svg>,
+];
+
+export function Process() {
+  return (
+    <section id="process" className="wrap section">
+      <Label n="⁂">Process</Label>
+      <div className="proc-head">
+        <h2 className="disp rv">How a project <span className="outline">runs</span></h2>
+        <p className="muted rv">From the first call to the day it goes live, four steps and no surprises.</p>
+      </div>
+      <div className="proc" data-draw="">
+        <div className="proc-line" aria-hidden><span /></div>
+        <ol>
+          {processSteps.map((st, i) => (
+            <li key={st.title} className="step rv" style={{ ['--d' as string]: `${i * 0.12}s` }}>
+              <div className="step-top">
+                <span className="step-dot" aria-hidden />
+                <span className="mono accent-text">Step {i + 1}</span>
+              </div>
+              <div className="step-art">{stepArt[i]}</div>
+              <h3 className="disp">{st.title}</h3>
+              <p className="muted">{st.desc}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

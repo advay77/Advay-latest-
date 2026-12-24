@@ -167,5 +167,58 @@ export type Tool = { name: string; icon?: string; stroke?: string };
 export const marqueeA = ['React', 'Next.js', 'Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'Supabase', 'Firebase', 'AWS', 'Vercel'];
 export const marqueeB = ['Full Stack', 'AI Agents', 'ML Models', 'Hackathons', 'Freelance', 'Open Source'];
 
+/** How a freelance project runs, shown in the Process section. Edit freely. */
+export const processSteps = [
+  { title: 'Discover', desc: 'A call to pin down the problem, who it is for and what launch day looks like.' },
+  { title: 'Design', desc: 'Flows and screens you can click through before any code is written.' },
+  { title: 'Build', desc: 'Regular builds on a live preview link, so you see progress as it happens.' },
+  { title: 'Launch', desc: 'Deploy, domain and analytics, then a handover and fixes after go-live.' },
+];
+
 /** Choices on the contact form. */
 export const contactTopics = ['Freelance project', 'Full-time role', 'Internship', 'Hackathon team', 'Something else'] as const;
+
+/**
+ * Journey chapters shown in the Showreel. Each chapter is one kind of moment and plays its photos in turn.
+ * Photos live in public/reel; w and h are the file's pixel size, fy (optional) is where faces sit, 0 top to 1 bottom.
+ * Photos are cropped to fill a 4:3 frame, so keep faces away from the edges.
+ */
+export type ReelPhoto = { src: string; w: number; h: number; fy?: number };
+export const journey: { title: string; note: string; photos: ReelPhoto[] }[] = [
+  {
+    title: 'Hackathons',
+    note: 'Lanyards, late nights and demos at sunrise, from IIT Delhi onwards.',
+    photos: [
+      { src: '/reel/hackathon-trail.jpg', w: 619, h: 1100, fy: 0.3 },
+      { src: '/reel/iit-delhi.jpg', w: 1100, h: 825 },
+      { src: '/reel/iit-crew.jpg', w: 1400, h: 1050 },
+      { src: '/reel/friends.jpg', w: 1400, h: 788 },
+      { src: '/reel/swag.jpg', w: 1400, h: 629 },
+    ],
+  },
+  {
+    title: 'Wins',
+    note: 'Trophies and plaques, with a #1 at Techsprint GDG.',
+    photos: [
+      { src: '/reel/trophy.jpg', w: 733, h: 1100, fy: 0.38 },
+      { src: '/reel/awards.jpg', w: 1400, h: 629 },
+    ],
+  },
+  {
+    title: 'Organizer',
+    note: 'Lead organizer of Code for Bharat Season 2 with Tech Masters India.',
+    photos: [
+      { src: '/reel/code-for-bharat.jpg', w: 1100, h: 825 },
+      { src: '/reel/judging.jpg', w: 1400, h: 933 },
+      { src: '/reel/prizes.jpg', w: 1400, h: 629 },
+    ],
+  },
+  {
+    title: 'Mentor',
+    note: 'Mentor at Hack for Green Bharat, and a day inside Microsoft.',
+    photos: [
+      { src: '/reel/hack-for-green.jpg', w: 494, h: 1100, fy: 0.5 },
+      { src: '/reel/microsoft.jpg', w: 714, h: 628 },
+    ],
+  },
+];
