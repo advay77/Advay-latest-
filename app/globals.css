@@ -2896,6 +2896,10 @@ kbd {
   width: 100%;
   height: 100%;
 }
+/* Phones: the reel switches to a vertical 900x1500 stage. */
+.reel-stage.tall {
+  aspect-ratio: 9 / 15;
+}
 .reel-ctrl {
   display: flex;
   align-items: center;
