@@ -173,9 +173,11 @@ export function LeaderboardModal() {
       <button type="button" className="modal-bg" aria-label="Close leaderboard" onClick={() => hunt.setLbOpen(false)} />
       <div className="modal-card">
         <div className="modal-head">
-          <div>
+          <div style={{ minWidth: 0 }}>
             <span className="mono accent-text">Bug Hunt · top 10 fastest</span>
-            <h2 id="lb-title" className="disp" style={{ margin: '10px 0 0', fontSize: 'clamp(38px, 5vw, 60px)' }}>Leader<span className="outline">board</span></h2>
+            {/* Sized from the card's width so the word fits beside the close button; on
+                phones it breaks before "board" instead of shrinking further. */}
+            <h2 id="lb-title" className="disp" style={{ margin: '10px 0 0', fontSize: 'clamp(30px, calc((100cqi - 64px) / 12.8), 40px)' }}>Leader<wbr /><span className="outline">board</span></h2>
           </div>
           <button type="button" className="x-btn" aria-label="Close leaderboard" onClick={() => hunt.setLbOpen(false)}><Close /></button>
         </div>

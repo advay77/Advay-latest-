@@ -1772,7 +1772,9 @@ kbd {
   position: relative;
   width: min(640px, 100%);
   max-height: calc(100svh - 48px);
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  container-type: inline-size;
   border-radius: 28px;
   background: var(--surface);
   color: var(--text);
